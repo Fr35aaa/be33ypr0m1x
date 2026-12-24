@@ -13,7 +13,7 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/be33ypr0m1x.css?v=discord-gothic-2">
+    <link rel="stylesheet" href="css/be33ypr0m1x.css?v=theme-toggle-1">
     <link rel="stylesheet" href="css/notification.css">
     <!-- Vue.js (Production Build) -->
     <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js"></script>
@@ -24,10 +24,10 @@
     <script>
         (function () {
             try {
-                var saved = localStorage.getItem('theme') || 'dark';
+                var saved = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
                 document.body.classList.add('theme-' + saved);
                 document.body.classList.add(
-                    saved === 'light' || saved === 'accessible' ? 'light-theme' : 'dark-theme'
+                    saved === 'light' ? 'light-theme' : 'dark-theme'
                 );
             } catch (e) {
                 document.body.classList.add('theme-dark', 'dark-theme');
@@ -45,6 +45,16 @@
             </div>
             <div class="actions topbar-actions">
                 <a class="discord-link" href="https://discord.com/users/778977252644749373" target="_blank" rel="noopener noreferrer">Di5c0rd</a>
+                <button
+                    type="button"
+                    class="theme-toggle"
+                    @click="cycleTheme"
+                    :title="activeTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+                    :aria-label="activeTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+                    :aria-pressed="activeTheme === 'light'"
+                >
+                    <i :class="activeTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon'" aria-hidden="true"></i>
+                </button>
                 <button
                     type="button"
                     class="topbar-utility-btn"
@@ -330,28 +340,6 @@
 
                     <div v-show="activeUtilityPanel === 'settings'" id="unicode-options-panel" class="utility-panel unicode-options-panel">
                         <div class="utility-panel-body unicode-panel-content">
-                            <div class="settings-section theme-settings-section">
-                                <h4><i class="fas fa-palette"></i> Theme</h4>
-                                <small class="settings-hint">App appearance. Press <kbd>D</kbd> to cycle themes.</small>
-                                <label class="settings-theme-field">
-                                    Active theme
-                                    <select
-                                        class="settings-theme-select"
-                                        :value="activeTheme"
-                                        @change="setTheme($event.target.value)"
-                                        aria-label="Select theme"
-                                    >
-                                        <option
-                                            v-for="theme in themeOptions"
-                                            :key="theme.id"
-                                            :value="theme.id"
-                                        >
-                                            {{ theme.name }}
-                                        </option>
-                                    </select>
-                                </label>
-                            </div>
-                            <hr class="settings-divider" />
                             <div class="settings-section api-key-section">
                                 <h4><i class="fas fa-key"></i> OpenRouter API Key</h4>
                                 <small class="settings-hint">Required for Translation, PromptCraft, and Anti-Classifier. Stored locally in your browser only.</small>
@@ -516,7 +504,7 @@
     <script src="js/utils/notifications.js"></script>
     <script src="js/utils/history.js"></script>
     <script src="js/utils/clipboard.js"></script>
-    <script src="js/utils/theme.js"></script>
+    <script src="js/utils/theme.js?v=dark-light-1"></script>
     <script src="js/utils/openrouterModels.js"></script>
     <script src="js/utils/routing.js"></script>
     <script src="js/utils/emoji.js"></script>

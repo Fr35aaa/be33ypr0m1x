@@ -1,18 +1,12 @@
 /**
- * Theme registry and application.
- * Add entries to `themes` to expose new themes in the UI dropdown.
+ * Dark/light theme registry and application.
  */
 window.ThemeUtils = {
     defaultTheme: 'dark',
 
     themes: [
         { id: 'dark', name: 'Dark', icon: 'fa-moon' },
-        { id: 'light', name: 'Light', icon: 'fa-sun' },
-        { id: 'accessible', name: 'Accessible', icon: 'fa-universal-access' },
-        { id: 'bt6', name: 'BT6', icon: 'fa-shield-halved' },
-        { id: 'pliny', name: 'Pliny', icon: 'fa-dragon' },
-        { id: 'cyberpunk', name: 'Cyberpunk', icon: 'fa-city' },
-        { id: 'wildwest', name: 'Wild West', icon: 'fa-hat-cowboy' }
+        { id: 'light', name: 'Light', icon: 'fa-sun' }
     ],
 
     getThemes() {
@@ -36,15 +30,15 @@ window.ThemeUtils = {
         var resolved = this.normalizeThemeId(themeId);
         var body = document.body;
 
-        this.themes.forEach(function(theme) {
-            body.classList.remove('theme-' + theme.id);
+        ['dark', 'light', 'accessible', 'bt6', 'pliny', 'cyberpunk', 'wildwest'].forEach(function(themeId) {
+            body.classList.remove('theme-' + themeId);
         });
         body.classList.remove('dark-theme', 'light-theme');
 
         body.classList.add('theme-' + resolved);
 
         // Legacy aliases used by a few rules / older saved state
-        if (resolved === 'light' || resolved === 'accessible') {
+        if (resolved === 'light') {
             body.classList.add('light-theme');
         } else {
             body.classList.add('dark-theme');

@@ -179,6 +179,23 @@ body.theme-light .app-logo h1, body.light-theme .app-logo h1, body.theme-accessi
     outline: 2px solid #ff9aab;
     outline-offset: 3px;
 }
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--be33-stroke);
+    border-radius: 12px;
+    color: #ff91a9;
+    background: var(--be33-panel-raised);
+    cursor: pointer;
+}
+.theme-toggle:focus-visible {
+    outline: 2px solid #ff9aab;
+    outline-offset: 3px;
+}
 .topbar-utility-btn {
     width: 40px;
     height: 40px;
@@ -435,6 +452,89 @@ body.theme-light .transform-category-section, body.light-theme .transform-catego
 .tab-tool-select select { background-color: var(--be33-panel); }
 .transform-category-section, .input-section, .output-section, .section-header-card { backdrop-filter: blur(12px); }
 .transform-search-wrap input, .transform-filter-bar input { border-radius: 11px; }
+
+/* Strawberry cream light mode, retaining the dark berry masthead. */
+body.theme-light {
+    color-scheme: light !important;
+    --be33-ink: #fff6f5;
+    --be33-panel: #fffafa;
+    --be33-panel-raised: #f9e8e9;
+    --be33-stroke: rgba(112, 42, 62, .2);
+    --be33-lime: #aa234c;
+    --be33-muted: #755761;
+    --main-bg-color: #fff6f5;
+    --secondary-bg: #fffafa;
+    --nav-bg: #fff1f0;
+    --utility-tab-bg: #fffafa;
+    --shell-bg: #fff6f5;
+    --text-color: #3d202b;
+    --text-muted: #755761;
+    --text-primary: #3d202b;
+    --text-secondary: #755761;
+    --accent-color: #aa234c;
+    --accent-color-rgb: 170, 35, 76;
+    --accent-hover: #7d1737;
+    --button-bg: #f8e6e9;
+    --button-hover-bg: #f2d4da;
+    --button-active-bg: #aa234c;
+    --input-bg: #fffdfc;
+    --input-border: rgba(112, 42, 62, .25);
+    --section-divider: rgba(112, 42, 62, .2);
+    --surface-hover: rgba(170, 35, 76, .07);
+    --case-color: #8d3655;
+    --cipher-color: #932a49;
+    --concealment-color: #8b354b;
+    --encoding-color: #82405b;
+    --format-color: #8d492e;
+    --signwriting-color: #80515c;
+    --special-color: #a42b4d;
+    --symbol-color: #8d4a57;
+    --technical-color: #9c384a;
+    --unicode-color: #86435e;
+    --visual-color: #a12e49;
+    background: radial-gradient(ellipse at 50% -20%, #f8d8df, transparent 48%), #fff6f5;
+    color: var(--text-color);
+}
+body.theme-light .app-topbar { background: rgba(255, 247, 247, .95); }
+body.theme-light .app-logo h1 { color: #542032; }
+body.theme-light .brand-caption { color: #815664; }
+body.theme-light .app-nav { background: rgba(255, 242, 242, .94); }
+body.theme-light .app-nav::before { color: #805b68; }
+body.theme-light .app-nav .tab-buttons button { color: #674550; }
+body.theme-light .app-nav .tab-buttons button i { color: #966071; }
+body.theme-light .app-nav .tab-buttons button:hover:not(.active) { color: #6c1d39; background: rgba(170, 35, 76, .07); }
+body.theme-light .app-nav .tab-buttons button.active {
+    color: #8d1b3e;
+    background: linear-gradient(100deg, rgba(220, 65, 103, .14), rgba(220, 65, 103, .04));
+    border-color: rgba(170, 35, 76, .22);
+    box-shadow: inset 3px 0 var(--be33-lime);
+}
+body.theme-light .app-utility { background: rgba(255, 249, 248, .96); }
+body.theme-light .utility-tab-btn { color: #755761; }
+body.theme-light .utility-tab-btn.active { color: #aa234c; }
+body.theme-light .input-section, body.theme-light .output-section,
+body.theme-light .transform-category-section {
+    background: rgba(255, 252, 251, .92);
+    box-shadow: 0 12px 35px rgba(100, 34, 55, .07);
+}
+body.theme-light textarea, body.theme-light input, body.theme-light select {
+    color: #3d202b;
+    background-color: #fffdfc;
+    border-color: rgba(112, 42, 62, .25);
+}
+body.theme-light .transform-button {
+    color: #3d202b;
+    border-color: rgba(112, 42, 62, .2);
+    background: linear-gradient(145deg, #fffafa, #f8e9eb);
+}
+body.theme-light .category-title, body.theme-light .section-title h3,
+body.theme-light .section-header-card-title { color: #542032; }
+body.theme-light .category-title i { color: #aa234c; }
+body.theme-light .theme-toggle, body.theme-light .topbar-utility-btn {
+    color: #8d1b3e;
+    background: #f9e8e9;
+    border-color: var(--be33-stroke);
+}
 
 @media (max-width: 1200px) {
     :root { --utility-width: 276px; --nav-width: 198px; }

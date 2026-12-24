@@ -1,8 +1,5 @@
 const baseData = {
     activeTheme: 'dark',
-    themeOptions: (window.ThemeUtils && window.ThemeUtils.getThemes)
-        ? window.ThemeUtils.getThemes()
-        : [{ id: 'dark', name: 'Dark' }, { id: 'light', name: 'Light' }],
     activeTab: 'transforms',
     registeredTools: [],
     universalDecodeInput: '',
