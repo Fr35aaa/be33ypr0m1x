@@ -150,28 +150,25 @@ body.theme-light .app-topbar, body.light-theme .app-topbar, body.theme-accessibl
     letter-spacing: .18em;
 }
 body.theme-light .app-logo h1, body.light-theme .app-logo h1, body.theme-accessible .app-logo h1 { color: #fff1f4; }
-.local-first-badge {
+.discord-link {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
     padding: 8px 12px;
     border: 1px solid var(--be33-stroke);
     border-radius: 999px;
-    color: #c4acb5;
+    color: #ff6b81;
     background: rgba(255,255,255,.025);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 750;
-    letter-spacing: .12em;
+    text-decoration: none;
 }
-.local-first-badge span {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--be33-lime);
-    box-shadow: 0 0 12px var(--be33-lime);
+.discord-link:hover, .discord-link:focus-visible {
+    color: #ff9aab;
+    border-color: #ff6b81;
+    text-decoration: underline;
 }
-body.theme-light .local-first-badge, body.light-theme .local-first-badge, body.theme-accessible .local-first-badge {
-    color: #d7bec7;
+body.theme-light .discord-link, body.light-theme .discord-link, body.theme-accessible .discord-link {
+    color: #ff6b81;
     border-color: var(--be33-stroke);
     background: rgba(255,255,255,.025);
 }
@@ -435,7 +432,6 @@ body.theme-light .transform-category-section, body.light-theme .transform-catego
 @media (max-width: 1200px) {
     :root { --utility-width: 276px; --nav-width: 198px; }
     .app-main { padding-inline: 25px; }
-    .local-first-badge { font-size: 8px; }
 }
 @media (max-width: 768px) {
     :root { --topbar-height: 68px; }
@@ -444,7 +440,7 @@ body.theme-light .transform-category-section, body.light-theme .transform-catego
     .app-nav { display: none; }
     .app-main { padding: 22px 16px 40px; }
     .app-utility { top: var(--topbar-height); }
-    .local-first-badge { display: none; }
+    .discord-link { padding: 8px; }
     .app-logo h1, .app-topbar .logo h1 { font-size: 16px; }
     .workspace-masthead { min-height: 186px; padding: 25px 24px; }
     .masthead-fruit { position: absolute; right: 3px; opacity: .48; transform: scale(.83); transform-origin: center right; }
