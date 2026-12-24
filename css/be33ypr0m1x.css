@@ -150,27 +150,32 @@ body.theme-light .app-topbar, body.light-theme .app-topbar, body.theme-accessibl
     letter-spacing: .18em;
 }
 body.theme-light .app-logo h1, body.light-theme .app-logo h1, body.theme-accessible .app-logo h1 { color: #fff1f4; }
-.discord-link {
+.app-topbar a.discord-link:link, .app-topbar a.discord-link:visited {
     display: inline-flex;
     align-items: center;
-    padding: 8px 12px;
-    border: 1px solid var(--be33-stroke);
+    justify-content: center;
+    min-height: 36px;
+    padding: 4px 16px 6px;
+    border: 1px solid rgba(255, 87, 127, .35);
     border-radius: 999px;
-    color: #ff6b81;
-    background: rgba(255,255,255,.025);
-    font-size: 11px;
-    font-weight: 750;
+    color: #ff718c;
+    background: linear-gradient(135deg, rgba(91, 20, 42, .65), rgba(38, 13, 25, .8));
+    box-shadow: inset 0 1px rgba(255, 183, 197, .08), 0 0 18px rgba(196, 30, 75, .12);
+    font-family: 'UnifrakturMaguntia', Georgia, serif;
+    font-size: 18px;
+    line-height: 1;
+    text-decoration: none;
+    transition: color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.app-topbar a.discord-link:hover, .app-topbar a.discord-link:focus-visible {
+    color: #ffb1bf;
+    border-color: rgba(255, 113, 140, .8);
+    box-shadow: inset 0 1px rgba(255, 183, 197, .12), 0 0 22px rgba(255, 54, 93, .25);
     text-decoration: none;
 }
-.discord-link:hover, .discord-link:focus-visible {
-    color: #ff9aab;
-    border-color: #ff6b81;
-    text-decoration: underline;
-}
-body.theme-light .discord-link, body.light-theme .discord-link, body.theme-accessible .discord-link {
-    color: #ff6b81;
-    border-color: var(--be33-stroke);
-    background: rgba(255,255,255,.025);
+.app-topbar a.discord-link:focus-visible {
+    outline: 2px solid #ff9aab;
+    outline-offset: 3px;
 }
 .topbar-utility-btn {
     width: 40px;
