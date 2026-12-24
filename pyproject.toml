@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "be33ypr0m1x-cli"
+version = "0.1.0"
+description = "Agent-based CLI for the be33ypr0m1x transform catalog"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+be33ypr0m1x = "be33ypr0m1x_cli.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pygments>=2.20.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["be33ypr0m1x_cli"]
+
+[tool.pytest.ini_options]
+testpaths = ["python_tests"]
+addopts = "-q"
+
