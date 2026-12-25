@@ -203,14 +203,26 @@ body.theme-light .app-logo h1, body.light-theme .app-logo h1, body.theme-accessi
     background: var(--be33-panel-raised);
 }
 .app-shell {
-    grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--utility-width);
-    gap: 0;
+    grid-template-columns: minmax(0, 1fr) var(--utility-width);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+        "nav nav"
+        "main utility";
+    gap: 14px;
     background: transparent;
+    padding: 14px 14px 0;
 }
 .app-nav {
-    padding: 24px 14px;
+    grid-area: nav;
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    border: 1px solid var(--be33-stroke);
     border-right: 1px solid var(--be33-stroke);
+    border-radius: 16px;
     background: rgba(19, 11, 16, .78);
+    overflow-y: hidden;
+    overflow-x: auto;
 }
 body.theme-light .app-nav, body.light-theme .app-nav, body.theme-accessible .app-nav {
     background: rgba(19, 11, 16, .78);
@@ -218,36 +230,46 @@ body.theme-light .app-nav, body.light-theme .app-nav, body.theme-accessible .app
 }
 .app-nav::before {
     content: "WORKSPACE";
-    display: block;
-    margin: 0 10px 12px;
+    display: inline-flex;
+    align-items: center;
+    margin: 0 14px 0 2px;
     color: #927783;
     font-size: 9px;
     font-weight: 800;
     letter-spacing: .18em;
 }
-.app-nav .tab-buttons { gap: 5px; }
-.app-nav .tab-buttons button {
-    min-height: 47px;
+.app-nav .tab-buttons {
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
     margin: 0;
-    padding: 0 12px;
+    min-width: max-content;
+}
+.app-nav .tab-buttons button {
+    width: auto;
+    min-height: 40px;
+    margin: 0;
+    padding: 0 14px;
     border: 1px solid transparent;
-    border-radius: 12px;
+    border-radius: 999px;
     color: #c0aab3;
     background: transparent;
     transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease;
 }
-.app-nav .tab-buttons button i { width: 22px; color: #a88492; font-size: 14px; }
-.app-nav .tab-buttons button .nav-label { font-size: 12px; font-weight: 600; }
+.app-nav .tab-buttons button i { width: 18px; color: #a88492; font-size: 13px; }
+.app-nav .tab-buttons button .nav-label { font-size: 12px; font-weight: 600; white-space: nowrap; }
 .app-nav .tab-buttons button:hover:not(.active) {
     color: #fff1f4;
     background: rgba(255,255,255,.045);
-    transform: translateX(2px);
+    transform: translateY(-1px);
 }
 .app-nav .tab-buttons button.active {
     color: #fff1f4;
     background: linear-gradient(100deg, rgba(255,54,93,.19), rgba(135,28,66,.08));
     border-color: rgba(255,125,155,.22);
-    box-shadow: inset 3px 0 var(--be33-lime), 0 8px 24px rgba(0,0,0,.2);
+    box-shadow: inset 0 -2px var(--be33-lime), 0 8px 24px rgba(0,0,0,.2);
 }
 .app-nav .tab-buttons button.active i { color: var(--be33-lime); }
 body.theme-light .app-nav .tab-buttons button, body.light-theme .app-nav .tab-buttons button, body.theme-accessible .app-nav .tab-buttons button { color: #c0aab3; }
@@ -257,13 +279,18 @@ body.theme-light .app-nav .tab-buttons button.active, body.light-theme .app-nav 
     border-color: rgba(255,125,155,.22);
 }
 .app-main {
+    grid-area: main;
     padding: 30px clamp(22px, 3.2vw, 54px) 48px;
     background: transparent;
     scrollbar-color: #683044 transparent;
 }
 .tool-content-container { max-width: 1180px; margin: 0 auto; }
 .app-utility {
+    grid-area: utility;
+    border: 1px solid var(--be33-stroke);
     border-left: 1px solid var(--be33-stroke);
+    border-radius: 18px 18px 0 0;
+    overflow: hidden;
     background: rgba(20, 11, 17, .85);
     backdrop-filter: blur(16px);
 }
@@ -302,9 +329,9 @@ body.theme-light .utility-tab-btn.active, body.light-theme .utility-tab-btn.acti
 
 .workspace-masthead {
     position: relative;
-    min-height: 214px;
-    margin: 0 auto 28px;
-    padding: 32px clamp(24px, 4vw, 48px);
+    min-height: 156px;
+    margin: 0 auto 20px;
+    padding: 20px clamp(24px, 4vw, 48px);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -453,6 +480,39 @@ body.theme-light .transform-category-section, body.light-theme .transform-catego
 .transform-category-section, .input-section, .output-section, .section-header-card { backdrop-filter: blur(12px); }
 .transform-search-wrap input, .transform-filter-bar input { border-radius: 11px; }
 
+/* Keep the transform library close to the workspace rather than below it. */
+.transform-layout {
+    display: grid;
+    grid-template-columns: minmax(170px, 210px) minmax(0, 1fr);
+    grid-template-areas:
+        "filters input"
+        "filters analysis"
+        "filters output"
+        "filters results";
+    grid-template-rows: auto auto auto 1fr;
+    align-items: start;
+    gap: 16px;
+    margin-top: 0;
+}
+.transform-layout > .transform-filter-bar {
+    grid-area: filters;
+    position: sticky;
+    top: 12px;
+    max-height: calc(100vh - var(--topbar-height) - 48px);
+    overflow-y: auto;
+    margin: 0;
+    border-radius: 18px;
+}
+.transform-layout > .input-section { grid-area: input; min-width: 0; }
+.transform-layout > .transform-lexeme-card { grid-area: analysis; min-width: 0; }
+.transform-layout > .output-section { grid-area: output; min-width: 0; }
+.transform-layout > .transform-section { grid-area: results; min-width: 0; }
+.transform-layout .transform-category-chips { flex-direction: column; flex-wrap: nowrap; }
+.transform-layout .category-chip { justify-content: flex-start; min-height: 36px; text-align: left; }
+.transform-layout .category-chip:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.transform-layout .transform-categories { gap: 16px; }
+.transform-layout .transform-category-section { margin: 0; }
+
 /* Strawberry cream light mode, retaining the dark berry masthead. */
 body.theme-light {
     color-scheme: light !important;
@@ -538,18 +598,36 @@ body.theme-light .theme-toggle, body.theme-light .topbar-utility-btn {
 
 @media (max-width: 1200px) {
     :root { --utility-width: 276px; --nav-width: 198px; }
+    .app-shell { gap: 12px; padding: 12px 12px 0; }
     .app-main { padding-inline: 25px; }
+}
+@media (max-width: 1100px) {
+    .transform-layout {
+        display: flex;
+        flex-direction: column;
+    }
+    .transform-layout > .transform-filter-bar {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        width: 100%;
+    }
+    .transform-layout > .input-section,
+    .transform-layout > .transform-lexeme-card,
+    .transform-layout > .output-section,
+    .transform-layout > .transform-section { width: 100%; }
+    .transform-layout .transform-category-chips { flex-direction: row; flex-wrap: wrap; }
 }
 @media (max-width: 768px) {
     :root { --topbar-height: 68px; }
     .app-topbar, header.app-topbar { padding: 0 16px; }
-    .app-shell { display: block; overflow: visible; }
+    .app-shell { display: block; overflow: visible; padding: 0; }
     .app-nav { display: none; }
     .app-main { padding: 22px 16px 40px; }
     .app-utility { top: var(--topbar-height); }
     .app-topbar a.discord-link { padding: 4px 12px 6px; }
     .app-logo h1, .app-topbar .logo h1 { font-size: 16px; }
-    .workspace-masthead { min-height: 186px; padding: 25px 24px; }
+    .workspace-masthead { min-height: 150px; padding: 20px 24px; }
     .masthead-fruit { position: absolute; right: 3px; opacity: .48; transform: scale(.83); transform-origin: center right; }
     .masthead-copy { max-width: 78%; }
 }
@@ -559,7 +637,7 @@ body.theme-light .theme-toggle, body.theme-light .topbar-utility-btn {
     .app-main { padding: 16px 11px 32px; }
     .input-section, .output-section { padding: 14px; border-radius: 15px; }
     .transform-category-section { padding: 13px; margin: 16px 0; border-radius: 15px; }
-    .workspace-masthead { min-height: 176px; margin-bottom: 19px; padding: 23px 19px; border-radius: 19px; }
+    .workspace-masthead { min-height: 145px; margin-bottom: 16px; padding: 18px 19px; border-radius: 19px; }
     .workspace-masthead h2 { font-size: 29px; }
     .workspace-masthead p { max-width: 245px; font-size: 11px; }
     .masthead-copy { max-width: 100%; }

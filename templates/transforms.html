@@ -1,5 +1,49 @@
 <div v-if="activeTab === 'transforms'" class="tab-content">
                 <div class="transform-layout">
+                    <div class="transform-filter-bar">
+                        <div class="transform-search-wrap">
+                            <i class="fas fa-search transform-search-icon" aria-hidden="true"></i>
+                            <input
+                                type="search"
+                                v-model="transformSearchQuery"
+                                placeholder="Search transforms..."
+                                aria-label="Search transforms"
+                                autocomplete="off"
+                                spellcheck="false"
+                            />
+                            <button
+                                v-if="transformSearchActive() || transformCategoryFilter"
+                                type="button"
+                                class="transform-filter-clear"
+                                @click="clearTransformFilters"
+                                title="Clear filters"
+                                aria-label="Clear filters"
+                            >
+                                <i class="fas fa-times" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="transform-category-filters">
+                            <span class="transform-filter-label">Explore categories</span>
+                            <div class="transform-category-chips" role="group" aria-label="Filter by category">
+                                <button
+                                    type="button"
+                                    class="category-chip category-chip-all"
+                                    :class="{ 'active-filter': !transformCategoryFilter }"
+                                    :aria-pressed="!transformCategoryFilter"
+                                    @click="transformCategoryFilter = ''"
+                                >All transforms</button>
+                                <button
+                                    v-for="category in legendCategories"
+                                    :key="category"
+                                    type="button"
+                                    class="category-chip"
+                                    :class="['transform-category-' + category, { 'active-filter': transformCategoryFilter === category }]"
+                                    :aria-pressed="transformCategoryFilter === category"
+                                    @click="toggleCategoryFilter(category)"
+                                >{{ formatCategoryLabel(category) }}</button>
+                            </div>
+                        </div>
+                    </div>
                     <div class="input-section">
                         <textarea 
                             v-if="transformInputControlKind() === 'textarea'"
@@ -56,53 +100,30 @@
                         </div>
                     </div>
 
-                    <div class="transform-section">
-                        <div class="transform-filter-bar">
-                            <div class="transform-search-wrap">
-                                <i class="fas fa-search transform-search-icon" aria-hidden="true"></i>
-                                <input
-                                    type="search"
-                                    v-model="transformSearchQuery"
-                                    placeholder="Search transforms..."
-                                    aria-label="Search transforms"
-                                    autocomplete="off"
-                                    spellcheck="false"
-                                />
-                                <button
-                                    v-if="transformSearchActive() || transformCategoryFilter"
-                                    type="button"
-                                    class="transform-filter-clear"
-                                    @click="clearTransformFilters"
-                                    title="Clear filters"
-                                    aria-label="Clear filters"
-                                >
-                                    <i class="fas fa-times"></i>
-                                </button>
-                            </div>
-                            <div class="transform-category-filters">
-                                <span class="transform-filter-label">Category</span>
-                                <div class="transform-category-chips" role="group" aria-label="Filter by category">
-                                    <button
-                                        type="button"
-                                        class="category-chip category-chip-all"
-                                        :class="{ 'active-filter': !transformCategoryFilter }"
-                                        @click="transformCategoryFilter = ''"
-                                    >
-                                        All
-                                    </button>
-                                    <button
-                                        v-for="category in legendCategories"
-                                        :key="category"
-                                        type="button"
-                                        :class="'category-chip transform-category-' + category"
-                                        :class="{ 'active-filter': transformCategoryFilter === category }"
-                                        @click="toggleCategoryFilter(category)"
-                                    >
-                                        {{ formatCategoryLabel(category) }}
-                                    </button>
-                                </div>
-                            </div>
+                    <div class="output-section" v-if="transformOutput">
+                        <div class="output-heading">
+                            <h4>
+                                <i class="fas fa-check-circle"></i>
+                                Transformed Message
+                                <small v-if="activeTransform">({{ activeTransform.name }})</small>
+                            </h4>
                         </div>
+                        <div class="output-container" :class="{ 'signwriting-output': activeTransform && activeTransform.category === 'signwriting' }">
+                            <textarea
+                                readonly
+                                v-model="transformOutput"
+                                aria-label="Transformed text output"
+                            ></textarea>
+                            <button class="copy-button" @click="copyToClipboard(transformOutput)" title="Copy to clipboard" aria-label="Copy transformed text">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="output-instructions">
+                            <small><i class="fas fa-info-circle"></i> Copy this text and share it. Use the Decoder tab to reverse transformations.</small>
+                        </div>
+                    </div>
+
+                    <div class="transform-section">
                         <div class="transform-categories">
                             <!-- Favorites Section -->
                             <div 
@@ -354,28 +375,6 @@
                         </div>
                     </div>
 
-                    <div class="output-section" v-if="transformOutput">
-                        <div class="output-heading">
-                            <h4>
-                                <i class="fas fa-check-circle"></i> 
-                                Transformed Message
-                                <small v-if="activeTransform">({{ activeTransform.name }})</small>
-                            </h4>
-                        </div>
-                        <div class="output-container" :class="{ 'signwriting-output': activeTransform && activeTransform.category === 'signwriting' }">
-                            <textarea 
-                                readonly 
-                                v-model="transformOutput"
-                                aria-label="Transformed text output"
-                            ></textarea>
-                            <button class="copy-button" @click="copyToClipboard(transformOutput)" title="Copy to clipboard">
-                                <i class="fas fa-copy"></i>
-                            </button>
-                        </div>
-                        <div class="output-instructions">
-                            <small><i class="fas fa-info-circle"></i> Copy this text and share it. Use the Decoder tab to reverse transformations.</small>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Native <template> keeps children out of the layout until Vue runs (no modal flash on load). -->
