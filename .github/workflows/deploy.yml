@@ -42,11 +42,13 @@ jobs:
         run: |
           echo "Running full build..."
           npm run build
+          npm run test:site
           echo "Build complete!"
       
       - name: Verify build output
         run: |
           test -f dist/index.html || (echo "❌ dist/index.html missing!" && exit 1)
+          test -f dist/be33ypr0m1x/index.html || (echo "❌ application page missing!" && exit 1)
           test -f dist/js/bundles/transforms-bundle.js || (echo "❌ dist/js/bundles/transforms-bundle.js missing!" && exit 1)
           test -f dist/js/data/emojiData.js || (echo "❌ dist/js/data/emojiData.js missing!" && exit 1)
           echo "✅ All critical build files present"
