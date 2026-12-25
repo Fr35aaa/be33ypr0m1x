@@ -46,10 +46,10 @@ npm run build:tools
 ```
 
 ### `inject-tool-templates.js`
-Injects tool templates from `templates/` into `dist/be33ypr0m1x/index.html` and copies the landing page to `dist/index.html`.
+Injects tool templates from `templates/` into `dist/index.html` for the standalone application site.
 
 - Reads from `index.template.html` (source file)
-- Outputs the application to `dist/be33ypr0m1x/index.html` and the landing page to `dist/index.html`.
+- Outputs the application to `dist/index.html`.
 
 ```bash
 npm run build:templates
@@ -88,7 +88,7 @@ npm run build  # Runs all scripts in order:
 # 4. build:index         - Generate src/transformers/index.js
 # 5. build:transforms    - build:alphabets + bundle transformers → dist/js/bundles/
 # 6. build:emoji         - Generate emoji data to dist/js/data/
-# 7. build:templates     - Generate landing and application pages
+# 7. build:templates     - Generate the application page
 ```
 
 ## Output Structure
@@ -97,8 +97,7 @@ All production files are output to the `dist/` directory:
 
 ```
 dist/
-├── index.html                    # Landing page
-├── be33ypr0m1x/index.html        # Application with injected tool templates
+├── index.html                    # Application with injected tool templates
 ├── favicon.svg                   # Copied from root
 ├── css/                          # Copied from root
 │   ├── style.css

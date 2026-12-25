@@ -46,7 +46,7 @@ templateFiles.forEach(templateFile => {
 
 // Read index.template.html (base template)
 const templatePath = path.join(__dirname, '../index.template.html');
-const indexPath = path.join(__dirname, '../dist', 'be33ypr0m1x', 'index.html');
+const indexPath = path.join(__dirname, '../dist', 'index.html');
 
 if (!fs.existsSync(templatePath)) {
     console.error('\n❌ index.template.html not found!');
@@ -77,10 +77,9 @@ const replacement = `
                 <!-- Tool templates injected from templates/ directory -->
 ${allToolHTML}            `;
 
-// The app lives one directory below the landing page. Keep relative asset
-// references relative to the site root without changing hash-based routing.
-const newContent = (before + replacement + after)
-    .replace(/(href|src)="(css\/|js\/|favicon\.svg)/g, '$1="../$2');
+// GitHub Pages serves this project at /be33ypr0m1x/, so root-relative assets
+// naturally resolve beneath that project URL both locally and when deployed.
+const newContent = before + replacement + after;
 
 // Calculate size changes
 const oldSize = indexContent.length;
@@ -95,9 +94,8 @@ if (!fs.existsSync(distDir)) {
 
 // Write back
 fs.writeFileSync(indexPath, newContent, 'utf8');
-fs.copyFileSync(path.join(__dirname, '../landing.html'), path.join(__dirname, '../dist/index.html'));
 
-console.log('\n✨ Landing page and be33ypr0m1x/index.html generated');
+console.log('\n✨ Application generated at dist/index.html');
 console.log(`📦 index.html: ${(newSize / 1024).toFixed(2)}KB ${sizeDiff > 0 ? '+' : ''}${(sizeDiff / 1024).toFixed(2)}KB`);
 console.log(`🔧 ${templateFiles.length} templates injected\n`);
 
